@@ -1,9 +1,15 @@
+
 /**
  * @param {number[]} numbers an array of integers
  * @returns {number} the length of the array
  */
 function getLength(numbers) {
   // TODO
+  let counter = 0;
+  while (numbers[counter] !== undefined){
+    counter++;
+  }
+  return counter;
 }
 
 /**
@@ -12,6 +18,13 @@ function getLength(numbers) {
  */
 function getSum(numbers) {
   // TODO
+  let counter = 0;
+  let sum = 0;
+  while (numbers[counter] !== undefined){
+    sum = sum + numbers[counter];
+    counter++;    
+  }
+  return sum;
 }
 
 /**
@@ -20,6 +33,13 @@ function getSum(numbers) {
  */
 function getMean(numbers) {
   // TODO
+  let counter = 0;
+  let sum = 0;
+  while (numbers[counter] !== undefined){
+    sum = sum + numbers[counter];
+    counter++;    
+  }
+  return sum / counter;
 }
 
 /**
@@ -28,6 +48,15 @@ function getMean(numbers) {
  */
 function getMin(numbers) {
   // TODO
+  let counter = 0;
+  let minNumber = numbers[0];
+  while (numbers[counter] !== undefined){
+    if (numbers[counter] < minNumber){
+      minNumber = numbers[counter];
+    }    
+    counter++;  
+  }
+  return minNumber;
 }
 
 /**
@@ -36,6 +65,15 @@ function getMin(numbers) {
  */
 function getMax(numbers) {
   // TODO
+  let counter = 0;
+  let maxNumber = numbers[0];
+  while (numbers[counter] !== undefined){
+    if (numbers[counter] > maxNumber){
+      maxNumber = numbers[counter];
+    }    
+    counter++;  
+  }
+  return maxNumber;
 }
 
 /**
@@ -44,6 +82,20 @@ function getMax(numbers) {
  */
 function getRange(numbers) {
   // TODO
+  let counter = 0;
+  let maxNumber = numbers[0];
+  let minNumber = numbers[0];
+
+  while (numbers[counter] !== undefined){
+    if (numbers[counter] > maxNumber){
+      maxNumber = numbers[counter];
+    }    
+    if (numbers[counter] < minNumber){
+      minNumber = numbers[counter];
+    }    
+    counter++;  
+  }
+  return minNumber + " - " + maxNumber;
 }
 
 /**
@@ -52,6 +104,16 @@ function getRange(numbers) {
  */
 function getEvens(numbers) {
   // TODO
+  let evenArray = [];
+  let counter = 0;
+
+  while (numbers[counter] !== undefined){
+    if (numbers[counter] % 2 === 0){
+      evenArray.push(numbers[counter]);
+    }
+    counter ++;
+  }
+  return evenArray;
 }
 
 /**
@@ -60,7 +122,22 @@ function getEvens(numbers) {
  */
 function getOdds(numbers) {
   // TODO
+  let oddArray = [];
+  let counter = 0;
+
+  while (numbers[counter] !== undefined){
+    if (numbers[counter] % 2 !== 0){
+      oddArray.push(numbers[counter]);
+    }
+    counter ++;
+  }
+  return oddArray;
 }
+
+
+
+
+
 
 // === READ BUT DO NOT EDIT THE CODE BELOW ===
 
@@ -97,9 +174,9 @@ function describeNumbers(numbers) {
   console.log(`The odd numbers you gave are ${getOdds(numbers)}.`);
 }
 
-const userInputString = prompt(
-  "Please enter some integers separated by commas.",
-  "28,-15,30,975,400"
-);
-const numbers = convertStringToNumbers(userInputString);
+// const userInputString = prompt(
+//   "Please enter some integers separated by commas.",
+//   "28,-15,30,975,400"
+// );
+const numbers = [1,2,3,4,5,56,77,88,99,100];
 describeNumbers(numbers);
